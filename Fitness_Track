@@ -1,0 +1,147 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+class Workout {
+    private String type;
+    private int duration;  
+    private String date;
+
+    public Workout(String type, int duration, int calories, String date) {
+        this.type = type;
+        this.duration = duration;
+        this.calories = calories;
+        this.date = date;
+    }
+
+    public int getCalories() { return calories; }
+    public int getDuration() { return duration; }
+
+    @Override
+    public String toString() {
+        return "Workout: " + type + " | Duration: " + duration + " mins | " +
+               "Calories: " + calories + " kcal | Date: " + date;
+    }
+}
+class FitnessTrackerApp {
+    private ArrayList<Workout> workouts = new ArrayList<>();
+    private Scanner scanner = new Scanner(System.in);
+
+    public void start() {
+        int choice;
+        do {
+            System.out.println("\n===== FITNESS TRACKER MENU =====");
+            System.out.println("1. Add Workout");
+            System.out.println("2. View Workouts");
+            System.out.println("3. Delete Workout");
+            System.out.println("4. View Progress");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = getIntInput();
+
+            switch (choice) {
+                case 1:
+                    addWorkout();
+                    break;
+                case 2:
+                    viewWorkouts();
+                    break;
+                case 3:
+                    deleteWorkout();
+                    break;
+                case 4:
+                    viewProgress();
+                    break;
+                case 5:
+                    System.out.println("👋 Exiting Fitness Tracker. Stay strong!");
+                    break;
+                default:
+                    System.out.println("⚠️ Invalid choice! Please try again.");
+            }
+        } while (choice != 5);
+    }
+
+    private void addWorkout() {
+        System.out.print("Enter workout type (e.g., Running, Yoga, Cycling): ");
+        String type = scanner.nextLine();
+
+        System.out.print("Enter duration (in minutes): ");
+        int duration = getIntInput();
+
+        System.out.print("Enter calories burned: ");
+        int calories = getIntInput();
+
+        System.out.print("Enter date (e.g., 2025-10-31): ");
+        String date = scanner.nextLine();
+
+        workouts.add(new Workout(type, duration, calories, date));
+        System.out.println("✅ Workout added successfully!");
+    }
+
+    private void viewWorkouts() {
+        if (workouts.isEmpty()) {
+            System.out.println("❌ No workouts recorded yet.");
+            return;
+        }
+
+        System.out.println("\n===== YOUR WORKOUTS =====");
+        for (int i = 0; i < workouts.size(); i++) {
+            System.out.println((i + 1) + ". " + workouts.get(i));
+        }
+    }
+
+    private void deleteWorkout() {
+        if (workouts.isEmpty()) {
+            System.out.println("❌ No workouts to delete.");
+            return;
+        }
+
+        viewWorkouts();
+        System.out.print("Enter the workout number to delete: ");
+        int index = getIntInput() - 1;
+
+        if (index >= 0 && index < workouts.size()) {
+            workouts.remove(index);
+            System.out.println("🗑️ Workout deleted successfully!");
+        } else {
+            System.out.println("⚠️ Invalid workout number.");
+        }
+    }
+
+    private void viewProgress() {
+        if (workouts.isEmpty()) {
+            System.out.println("📉 No workouts recorded yet.");
+            return;
+        }
+
+        int totalCalories = 0;
+        int totalDuration = 0;
+
+        for (Workout w : workouts) {
+            totalCalories += w.getCalories();
+            totalDuration += w.getDuration();
+        }
+
+        System.out.println("\n===== FITNESS SUMMARY =====");
+        System.out.println("🏃 Total Workouts: " + workouts.size());
+        System.out.println("🔥 Total Calories Burned: " + totalCalories + " kcal");
+        System.out.println("⏱️ Total Duration: " + totalDuration + " minutes");
+    }
+
+    private int getIntInput() {
+        while (true) {
+            try {
+                int num = Integer.parseInt(scanner.nextLine());
+                if (num < 0) throw new NumberFormatException();
+                return num;
+            } catch (NumberFormatException e) {
+                System.out.print("⚠️ Please enter a valid positive number: ");
+            }
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        FitnessTrackerApp app = new FitnessTrackerApp();
+        app.start();
+    }
+}
